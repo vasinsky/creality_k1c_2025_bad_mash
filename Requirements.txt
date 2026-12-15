@@ -1,0 +1,6 @@
+# Python 3.9 – 3.13 (PySide6 does not support 3.14 yet)
+PySide6>=6.6
+requests>=2.28
+aiortc>=1.9
+numpy
+pyobjc-framework-WebKit>=10; sys_platform == "darwin"
