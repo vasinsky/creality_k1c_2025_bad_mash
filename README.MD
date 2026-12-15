@@ -20,11 +20,11 @@
 
 ### Скриншоты
 
-![Телеметрия](imgs/ru/1.jpeg)
+![Телеметрия](imgs/ru/1.png)
 
-![Карта стола](imgs/ru/2.jpeg)
+![Карта стола](imgs/ru/2.png)
 
-![3D-карта](imgs/ru/3.jpeg)
+![3D-карта](imgs/ru/3.png)
 
 ### Важно знать
 
@@ -61,7 +61,7 @@
 Нужны **Python 3.9–3.13** (на Python 3.14 пакет PySide6 пока не ставится) и два пакета из `requirements.txt`.
 PySide6 весит около 300 МБ, это нормально. Видео с камеры декодируют `aiortc` и `av` (ставятся из `requirements.txt`).
 
-Положите `k1c_app.py` и `requirements.txt` в одну папку и откройте в ней терминал.
+Положите `k1c_monitor.py` и `requirements.txt` в одну папку и откройте в ней терминал.
 
 #### Windows
 
@@ -72,10 +72,10 @@ PySide6 весит около 300 МБ, это нормально. Видео с
    py -3.13 -m venv .venv
    .\.venv\Scripts\Activate.ps1
    python -m pip install -r requirements.txt
-   python k1c_app.py
+   python k1c_monitor.py
    ```
    Если PowerShell ругается на политику выполнения: `Set-ExecutionPolicy -Scope Process Bypass`, затем снова активируйте окружение.
-   Чтобы запускать без окна консоли, используйте `pythonw k1c_app.py`.
+   Чтобы запускать без окна консоли, используйте `pythonw k1c_monitor.py`.
 
 #### macOS
 
@@ -84,7 +84,7 @@ brew install python@3.13
 /opt/homebrew/bin/python3.13 -m venv .venv      # Intel-Mac: /usr/local/bin/python3.13
 source .venv/bin/activate
 python -m pip install -r requirements.txt
-python k1c_app.py
+python k1c_monitor.py
 ```
 Без Homebrew поставьте Python с [python.org](https://www.python.org/downloads/macos/).
 
@@ -95,12 +95,12 @@ sudo apt install python3 python3-venv python3-pip libxcb-cursor0 libegl1 libxkbc
 python3 -m venv .venv
 source .venv/bin/activate
 python -m pip install -r requirements.txt
-python k1c_app.py
+python k1c_monitor.py
 ```
 В других дистрибутивах нужны те же библиотеки Qt (xcb-cursor, EGL, xkbcommon). В Fedora / Arch названия пакетов отличаются.
 
-В следующий раз достаточно: активировать окружение и выполнить `python k1c_app.py`
-(или без активации: `.venv/bin/python k1c_app.py`, в Windows `.venv\Scripts\python.exe k1c_app.py`).
+В следующий раз достаточно: активировать окружение и выполнить `python k1c_monitor.py`
+(или без активации: `.venv/bin/python k1c_monitor.py`, в Windows `.venv\Scripts\python.exe k1c_monitor.py`).
 
 ### Быстрый старт
 
@@ -112,7 +112,7 @@ python k1c_app.py
 - **«Не удалось подключиться»** — проверьте IP, что принтер включён и порт Moonraker открыт: `http://IP:7125/printer/info` должен открываться в браузере.
 - **`pip` не находит PySide6** — вероятно, слишком новый Python (3.14). Поставьте 3.13 и пересоздайте окружение.
 - **Камера не стартует** — на macOS выберите режим **«Веб-страница»**: он показывает ту же страницу, что и браузер (нужен пакет `pyobjc-framework-WebKit`, ставится из `requirements.txt`). ошибка показывается прямо в окне камеры. Проверьте порт (8000) и что `http://IP:8000/` открывается в браузере (кнопка **«Открыть в браузере»**). Режимы MJPEG / снимки (порт 8080) работают, только если прошивка их отдаёт — у K1C обычно нет.
-- **Имя вентилятора не то** — исправьте словарь `NAMES` в начале `k1c_app.py`.
+- **Имя вентилятора не то** — исправьте словарь `NAMES` в начале `k1c_monitor.py`.
 - **Пустые поля в блоке «Принтер»** — сток-Moonraker отдаёт не всё, это нормально. Производитель и модель по умолчанию «Creality» и «K1C».
 - **Нет данных по таймлапсам** — если ролики лежат вне папок Moonraker, их размер попадёт в «Система и прочее».
 
@@ -147,11 +147,11 @@ bed mesh calibration, and an axis "run-in" to spread lubricant evenly.
 
 ### Screenshots
 
-![Telemetry](imgs/en/1.jpeg)
+![Telemetry](imgs/en/1.png)
 
-![Bed mesh](imgs/en/2.jpeg)
+![Bed mesh](imgs/en/2.png)
 
-![3D bed mesh](imgs/en/3.jpeg)
+![3D bed mesh](imgs/en/3.png)
 
 ### Please note
 
@@ -188,7 +188,7 @@ and readable error messages coming back from the printer.
 You need **Python 3.9–3.13** (PySide6 can't be installed on Python 3.14 yet) and the two packages from `requirements.txt`.
 PySide6 is about 300 MB — that's normal. The camera video is decoded by `aiortc` and `av` (installed from `requirements.txt`).
 
-Put `k1c_app.py` and `requirements.txt` into one folder and open a terminal there.
+Put `k1c_monitor.py` and `requirements.txt` into one folder and open a terminal there.
 
 #### Windows
 
@@ -199,10 +199,10 @@ Put `k1c_app.py` and `requirements.txt` into one folder and open a terminal ther
    py -3.13 -m venv .venv
    .\.venv\Scripts\Activate.ps1
    python -m pip install -r requirements.txt
-   python k1c_app.py
+   python k1c_monitor.py
    ```
    If PowerShell complains about the execution policy: `Set-ExecutionPolicy -Scope Process Bypass`, then activate again.
-   To run without a console window use `pythonw k1c_app.py`.
+   To run without a console window use `pythonw k1c_monitor.py`.
 
 #### macOS
 
@@ -211,7 +211,7 @@ brew install python@3.13
 /opt/homebrew/bin/python3.13 -m venv .venv      # Intel Mac: /usr/local/bin/python3.13
 source .venv/bin/activate
 python -m pip install -r requirements.txt
-python k1c_app.py
+python k1c_monitor.py
 ```
 Without Homebrew, install Python from [python.org](https://www.python.org/downloads/macos/).
 
@@ -222,12 +222,12 @@ sudo apt install python3 python3-venv python3-pip libxcb-cursor0 libegl1 libxkbc
 python3 -m venv .venv
 source .venv/bin/activate
 python -m pip install -r requirements.txt
-python k1c_app.py
+python k1c_monitor.py
 ```
 Other distributions need the same Qt libraries (xcb-cursor, EGL, xkbcommon); package names differ on Fedora / Arch.
 
-Next time just activate the environment and run `python k1c_app.py`
-(or without activation: `.venv/bin/python k1c_app.py`, on Windows `.venv\Scripts\python.exe k1c_app.py`).
+Next time just activate the environment and run `python k1c_monitor.py`
+(or without activation: `.venv/bin/python k1c_monitor.py`, on Windows `.venv\Scripts\python.exe k1c_monitor.py`).
 
 ### Quick start
 
@@ -239,7 +239,7 @@ Next time just activate the environment and run `python k1c_app.py`
 - **"Connection failed"** — check the IP, that the printer is on and the Moonraker port is open: `http://IP:7125/printer/info` should open in a browser.
 - **`pip` can't find PySide6** — your Python is probably too new (3.14). Install 3.13 and recreate the environment.
 - **Camera does not start** — on macOS pick the **"Web page"** mode: it shows the same page as a browser (needs `pyobjc-framework-WebKit`, installed from `requirements.txt`). the error is shown right in the camera area. Check the port (8000) and that `http://IP:8000/` opens in a browser (the **"Open in browser"** button). MJPEG / snapshot modes (port 8080) work only if your firmware serves them — the K1C usually doesn't.
-- **Wrong fan name** — edit the `NAMES` dictionary at the top of `k1c_app.py`.
+- **Wrong fan name** — edit the `NAMES` dictionary at the top of `k1c_monitor.py`.
 - **Empty fields in the "Printer" block** — the stock Moonraker doesn't expose everything; that is normal. Manufacturer and model default to "Creality" and "K1C".
 - **No timelapse data** — if videos live outside the Moonraker roots, their size ends up under "System & other".
 
